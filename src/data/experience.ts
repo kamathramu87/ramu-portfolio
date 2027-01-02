@@ -3,101 +3,77 @@ export interface ExperienceItem {
   company: string;
   role: string;
   period: string;
-  location: string;
-  type?: string;
-  description: string[];
-  tags: string[];
+  highlights: string[];
 }
 
 export const experiences: ExperienceItem[] = [
   {
     id: '1',
-    company: 'ABN AMRO Bank N.V.',
+    company: 'ABN AMRO',
     role: 'Senior Data Platform Engineer',
-    period: 'Aug 2023 – Present',
-    location: 'Amsterdam, Netherlands',
-    description: [
-      'Designed and implemented Databricks lakehouse architecture on Azure for next-generation Data & AI platform',
-      'Deployed infrastructure using Terraform and Helm on Azure Kubernetes Service (AKS)',
-      'Implemented Unity Catalog for enterprise-grade data governance and lineage',
-      'Built CI/CD pipelines with Databricks Asset Bundles (DAB) and Azure DevOps',
-      'Developed modern ingestion and ETL frameworks for domain data teams',
-      'Created CookieCutter templating system for repository automation and standardization',
-      'Led FinOps initiatives for cloud cost optimization across data platform workloads',
-      'Designed Airflow orchestration framework on AKS for scalable pipeline management',
+    period: '2023 to today',
+    highlights: [
+      'Designed the Databricks lakehouse on Azure for the bank’s next Data & AI platform',
+      'Set up Unity Catalog for governance across the bank',
+      'Built the Airflow orchestration framework on Kubernetes',
+      'Works on FinOps to cut cloud use and cost',
     ],
-    tags: ['Databricks', 'Azure', 'Terraform', 'AKS', 'Unity Catalog', 'Airflow', 'Python', 'FinOps'],
   },
   {
     id: '2',
     company: 'NN Investment Partners',
     role: 'Freelance Senior Data Platform Engineer',
-    period: 'Aug 2022 – Aug 2023',
-    location: 'Voorburg, Netherlands',
-    type: 'Freelance',
-    description: [
-      'Built end-to-end application stack on AWS for investment data platform',
-      'Designed and implemented ETL historical load engine for large-scale data migration',
-      'Integrated Graph database (Neptune) as reference database for entity relationships',
-      'Provisioned infrastructure using AWS CDK (TypeScript) and CloudFormation',
-      'Developed and maintained Airflow data pipelines for automated data workflows',
+    period: '2022 to 2023',
+    highlights: [
+      'Built the full application stack on AWS',
+      'Created the engine that loads historical data',
+      'Used a Neptune graph database for reference data',
+      'Automated infrastructure with AWS CDK in TypeScript',
     ],
-    tags: ['AWS', 'CDK', 'TypeScript', 'Neptune', 'Airflow', 'CloudFormation', 'ETL'],
   },
   {
     id: '3',
-    company: 'ABN AMRO Bank',
+    company: 'ABN AMRO',
     role: 'Senior Data Engineer',
-    period: '2020 – Jul 2022',
-    location: 'Amsterdam, Netherlands',
-    description: [
-      'Architected data pipeline infrastructure for Domain Data Store initiative',
-      'Built comprehensive Data Quality Framework for enterprise data validation',
-      'Developed CLI utility for automated ETL configuration generation',
-      'Designed parallel data processing architecture improving throughput by 3x',
-      'Optimized Databricks cluster configurations for cost and performance efficiency',
+    period: '2020 to 2022',
+    highlights: [
+      'Designed the pipeline architecture for the Domain Data Store',
+      'Built a Data Quality Framework to monitor and report issues',
+      'Wrote a command line tool that generates ETL configuration',
+      'Tuned Databricks usage for cost and performance',
     ],
-    tags: ['Databricks', 'Python', 'SQL', 'Data Quality', 'Azure', 'ETL', 'CLI'],
   },
   {
     id: '4',
-    company: 'Datlinq – a Roamler Company',
+    company: 'Datlinq',
     role: 'Senior Data Engineer',
-    period: 'Aug 2019 – Jun 2020',
-    location: 'Rotterdam, Netherlands',
-    description: [
-      'Built scalable data pipelines handling real-time and batch processing workloads',
-      'Implemented containerized orchestration system with Airflow DAGs on Kubernetes',
-      'Led GCP to AWS cloud migration achieving 30% infrastructure cost reduction',
-      'Developed real-time data streaming solutions for product analytics',
+    period: '2019 to 2020',
+    highlights: [
+      'Led the move from GCP to AWS and cut infrastructure cost by 30%',
+      'Ran Airflow in containers on Kubernetes',
+      'Built real-time streaming for product analytics',
     ],
-    tags: ['GCP', 'AWS', 'Airflow', 'Kubernetes', 'Python', 'Streaming', 'Docker'],
   },
   {
     id: '5',
-    company: 'Aegon Nederland',
+    company: 'Aegon',
     role: 'Senior Data Engineer',
-    period: 'Feb 2019 – Jul 2019',
-    location: 'Voorburg, Netherlands',
-    description: [
-      'Built AWS Glue data pipelines for financial data layer processing',
-      'Set up enterprise data lake architecture on AWS S3',
-      'Implemented CI/CD automation with CloudFormation and Ansible',
+    period: '2019',
+    highlights: [
+      'Built AWS Glue pipelines into the finance publication layer',
+      'Set up the data lake for financial sources',
+      'Automated delivery with CloudFormation and Ansible',
     ],
-    tags: ['AWS', 'Glue', 'S3', 'CloudFormation', 'Ansible', 'Python'],
   },
   {
     id: '6',
     company: 'Accenture',
     role: 'Digital Data Engineer',
-    period: '2009 – 2018',
-    location: 'Bangalore, India / Amsterdam, Netherlands',
-    description: [
-      'Built enterprise data lake using HDFS processing modem logs, CDRs, and web logs',
-      'Designed semantic layer enabling downstream applications and analytics',
-      'Developed reusable ETL solutions reducing development time by 40%',
-      'Delivered data warehouse solutions for multiple Fortune 500 clients',
+    period: '2009 to 2018',
+    highlights: [
+      'Built a data lake on HDFS from modem logs, call records and web logs',
+      'Designed the semantic layer that opened it to downstream applications',
+      'Created reusable, portable ETL and integrated data warehouse solutions',
     ],
-    tags: ['Hadoop', 'HDFS', 'Hive', 'ETL', 'Data Warehouse', 'SQL', 'Python'],
   },
 ];

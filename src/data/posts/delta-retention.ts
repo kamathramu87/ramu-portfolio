@@ -3,6 +3,7 @@ import type { BlogPost } from '../blog';
 const post: BlogPost = {
   slug: 'delta-time-travel-retention',
   title: 'Delta Time Travel: Data Retention — The Part People Miss',
+  shortTitle: 'Delta retention, the part people miss',
   date: '2026-03-20',
   description:
     'The silent trap in Delta Lake time travel: why DESCRIBE HISTORY shows versions you cannot actually query, and how to configure retention so your history is always there when you need it.',

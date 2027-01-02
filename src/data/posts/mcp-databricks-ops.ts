@@ -3,6 +3,7 @@ import type { BlogPost } from '../blog';
 const post: BlogPost = {
   slug: 'getting-lazy-with-mcp-for-databricks-ops',
   title: 'How to Set Up a Local MCP Agent for Databricks Ops in VS Code',
+  shortTitle: 'A local MCP agent for Databricks ops',
   date: '2026-03-16',
   description:
     'A practical guide to building a local MCP server that gives VS Code Copilot live access to your Databricks jobs — so you can ask operational questions in plain English and get answers instantly.',

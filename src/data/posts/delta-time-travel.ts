@@ -3,6 +3,7 @@ import type { BlogPost } from '../blog';
 const post: BlogPost = {
   slug: 'delta-time-travel-explained',
   title: 'Delta Time Travel Explained: Query the Past, Restore the Present',
+  shortTitle: 'Delta time travel explained',
   date: '2026-03-20',
   description:
     'A practical guide to Delta Lake time travel — what it is, how VERSION AS OF and TIMESTAMP AS OF differ, and when to use each.',

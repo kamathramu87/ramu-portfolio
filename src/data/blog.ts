@@ -1,6 +1,8 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter title for the list on the home page. Falls back to `title`. */
+  shortTitle?: string;
   date: string;
   description: string;
   tags: string[];

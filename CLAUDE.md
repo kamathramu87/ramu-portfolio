@@ -22,7 +22,7 @@ The `public/CNAME` file must contain `www.ramukamath.com` for the custom domain 
 
 **CV PDF:** never edit `public/RamuKamath-CV.pdf` by hand. When a push to `main` changes `resume.json`, `.github/workflows/generate-cv.yml` rebuilds the PDF with `scripts/generate-pdf.mjs`, commits it to `main`, and triggers a redeploy. Pull `main` afterwards to pick up that commit.
 
-CI only runs the build: there are no tests, and lint is not checked. `npm run lint` currently reports two known errors in `Hero.tsx`.
+CI only runs the build: there are no tests, and lint is not checked.
 
 ## Architecture
 
@@ -30,29 +30,25 @@ CI only runs the build: there are no tests, and lint is not checked. `npm run li
 
 **Routing:** `HashRouter` is used (not `BrowserRouter`) so client-side routes work on GitHub Pages without server config. Routes: `/` (Home), `/blog` (BlogList), `/blog/:slug` (BlogPost).
 
-**Base path:** `vite.config.ts` sets `base: '/'` because the site is served from the custom domain root. Reference static assets in `public/` as `/filename` (e.g. `/photo.jpg`), without a `/ramu-portfolio/` prefix.
+**Base path:** `vite.config.ts` sets `base: '/'` because the site is served from the custom domain root. Reference static assets in `public/` as `/filename` (e.g. `/ramu.webp`), without a `/ramu-portfolio/` prefix.
 
-**Styling:** Tailwind v4 imported via `@import "tailwindcss"` in `src/index.css`. Custom animations (`fadeInUp`, `wordIn`, `orbFloat1/2/3`, `marquee`) and utility classes (`.noise`, `.glass`, `.btn-glow`, `.gradient-text`, `.animate-marquee`, `.word-animate`) are defined in `src/index.css`.
+**Scrolling to sections:** the router owns the URL hash, so `href="#work"` would be read as a route. Use `SectionLink` (`section="work"`) instead; `ScrollManager` does the scrolling and resets each newly opened page to the top.
 
-**Typography:** Fraunces (Google Fonts serif) for `h1–h5`, Inter for body — loaded via `index.html`.
+**Styling:** plain CSS classes in `src/index.css`, on top of Tailwind v4's reset. Element defaults are in `@layer base` and classes in `@layer components`, so Tailwind utilities still override them. One breakpoint, 820px. Code block rules are unlayered because the syntax highlighter sets inline styles.
 
-**Brand colour:** `#d97757` (rust/orange) is the accent throughout. Darker variant `#c2622a` used for hover/gradient ends.
+**Design language:** plain white page, solid shapes, crisp edges, big rounded corners. No shadows, gradients or glass. Colours are the variables at the top of `index.css`: `--ink` (text, rules, buttons), `--sun` (the one accent, yellow), `--mist` (light grey blocks), `--grey` (secondary text). Copy is short, plain sentences.
 
-**Home page sections (in order):** Hero → TechStack (inside Hero bottom) → Companies (marquee) → Testimonials → Experience → BlogSection (latest 3 posts).
+**Typography:** SN Pro, a rounded sans, for everything. Self-hosted through `@fontsource-variable/sn-pro`, imported in `src/main.tsx`.
 
-**Unused components:** `About`, `Skills`, `Certifications`, `Contact`, `TechStack` and `TechBadge` are not rendered on any page, so changing them (or `src/data/skills.ts` and `src/data/certifications.ts`) has no visible effect. The `#about` nav link scrolls to the Hero section.
+**Home page sections (in order):** Hero → Services → Experience (`#work`) → Testimonials (`#colleagues`) → BlogSection (`#writing`, latest 3 posts) → Certifications → Contact (`#contact`). The footer continues Contact's yellow block on the home page and stands alone elsewhere.
 
-**Key components:**
-- `Hero.tsx` — split-screen layout; left content + right photo; tech pills and Download CV/Contact buttons pinned to the bottom inside the section.
-- `TechIcon.tsx` — inline SVG icon map for tech pills (Databricks, Azure, AWS, Terraform, Kubernetes, Airflow, Unity Catalog, Python). The SVG paths are copied into the file; the `simple-icons` package is not imported.
-- `Experience.tsx` — beige cards (`#eae5dc`), collapsible bullet points toggled by a dark button.
-- `Testimonials.tsx` — collapses long quotes (>300 chars) with Read more/Show less toggle.
-- `Companies.tsx` — CSS marquee scrolling left; logos duplicated for seamless loop.
+**Unused components:** `About`, `Skills`, `Companies`, `TechStack`, `TechBadge` and `TechIcon` are left over from the previous design and not rendered on any page, so changing them (or `src/data/skills.ts`) has no visible effect.
 
-**Static assets** live in `public/`: `photo.jpg`, `maarten.png`, `diena.png`, `shanker.png`, `abnamro.png`, `fedex.png`, `nnip.png`, `cv-photo.png` (used only in the CV PDF), `RamuKamath-CV.pdf` (generated), `favicon.svg`, `CNAME`.
+**Static assets** live in `public/`: `ramu.webp` (hero portrait, background removed), `maarten.png`, `diena.png`, `shanker.png`, `cv-photo.png` (used only in the CV PDF), `RamuKamath-CV.pdf` (generated), `favicon.svg`, `CNAME`. No longer shown on the site: `photo.jpg`, `abnamro.png`, `fedex.png`, `nnip.png`.
 
 **Blog:** Each post is a TypeScript file in `src/data/posts/` that exports a `BlogPost` object with a markdown `content` string. `BlogPost.tsx` renders it with `react-markdown`, GitHub-flavoured markdown and syntax-highlighted code blocks. To add a post:
 1. Create `src/data/posts/<name>.ts`, escaping backticks and `${` inside the content template literal.
+   Set `shortTitle` if the title is too long for the home page list.
 2. Import it in `src/data/blog.ts` and add it to `blogPosts`.
 3. Add a matching `blogs/<name>.md`, the copy used for publishing on Medium.
 
@@ -64,5 +60,5 @@ Some content is stored twice and nothing syncs it automatically:
 |---|---|---|
 | Work experience | `src/data/experience.ts` | `resume.json` (CV PDF) |
 | Skills | `src/data/skills.ts` (not rendered) | `resume.json` (CV PDF) |
-| Certifications | `src/data/certifications.ts` (not rendered) | `resume.json` (CV PDF) |
+| Certifications | `src/data/certifications.ts` | `resume.json` (CV PDF) |
 | Blog posts | `src/data/posts/*.ts` | `blogs/*.md` (Medium) |
