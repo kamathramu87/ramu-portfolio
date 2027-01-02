@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm install --legacy-peer-deps   # Install dependencies (--legacy-peer-deps required due to simple-icons peer conflict with vite@8)
+npm install --legacy-peer-deps   # Install dependencies (--legacy-peer-deps required because the locked @tailwindcss/vite only declares support up to vite@7)
 npm run dev                      # Start dev server at http://localhost:5173
 npm run build                    # Type-check + build to dist/
 npm run lint                     # ESLint
@@ -17,8 +17,12 @@ After any change, run `npm run build` to verify TypeScript and Vite build both p
 ## Deployment
 
 Pushes to `main` auto-deploy via `.github/workflows/deploy.yml` to GitHub Pages.
-Live site: **https://ramukamath.com** (custom domain via Namecheap DNS → GitHub Pages).
-The `public/CNAME` file must contain `ramukamath.com` for the custom domain to work.
+Live site: **https://www.ramukamath.com** (custom domain via Namecheap DNS → GitHub Pages).
+The `public/CNAME` file must contain `www.ramukamath.com` for the custom domain to work.
+
+**CV PDF:** never edit `public/RamuKamath-CV.pdf` by hand. When a push to `main` changes `resume.json`, `.github/workflows/generate-cv.yml` rebuilds the PDF with `scripts/generate-pdf.mjs`, commits it to `main`, and triggers a redeploy. Pull `main` afterwards to pick up that commit.
+
+CI only runs the build: there are no tests, and lint is not checked.
 
 ## Architecture
 
@@ -26,23 +30,35 @@ The `public/CNAME` file must contain `ramukamath.com` for the custom domain to w
 
 **Routing:** `HashRouter` is used (not `BrowserRouter`) so client-side routes work on GitHub Pages without server config. Routes: `/` (Home), `/blog` (BlogList), `/blog/:slug` (BlogPost).
 
-**Base path:** `vite.config.ts` sets `base: '/ramu-portfolio/'`. All static assets in `public/` must be referenced as `/ramu-portfolio/filename` (e.g. `/ramu-portfolio/photo.jpg`).
+**Base path:** `vite.config.ts` sets `base: '/'` because the site is served from the custom domain root. Reference static assets in `public/` as `/filename` (e.g. `/ramu.webp`), without a `/ramu-portfolio/` prefix.
 
-**Styling:** Tailwind v4 imported via `@import "tailwindcss"` in `src/index.css`. Custom animations (`fadeInUp`, `wordIn`, `orbFloat1/2/3`, `marquee`) and utility classes (`.noise`, `.glass`, `.btn-glow`, `.gradient-text`, `.animate-marquee`, `.word-animate`) are defined in `src/index.css`.
+**Scrolling to sections:** the router owns the URL hash, so `href="#work"` would be read as a route. Use `SectionLink` (`section="work"`) instead; `ScrollManager` does the scrolling and resets each newly opened page to the top.
 
-**Typography:** Fraunces (Google Fonts serif) for `h1–h5`, Inter for body — loaded via `index.html`.
+**Styling:** plain CSS classes in `src/index.css`, on top of Tailwind v4's reset. Element defaults are in `@layer base` and classes in `@layer components`, so Tailwind utilities still override them. One breakpoint, 820px. Code block rules are unlayered because the syntax highlighter sets inline styles.
 
-**Brand colour:** `#d97757` (rust/orange) is the accent throughout. Darker variant `#c2622a` used for hover/gradient ends.
+**Design language:** plain white page, solid shapes, crisp edges, big rounded corners. No shadows, gradients or glass. Colours are the variables at the top of `index.css`: `--ink` (text, rules, buttons), `--sun` (the one accent, yellow), `--mist` (light grey blocks), `--grey` (secondary text). Copy is short, plain sentences.
 
-**Home page sections (in order):** Hero → TechStack (inside Hero bottom) → Companies (marquee) → Testimonials → Experience.
+**Typography:** SN Pro, a rounded sans, for everything. Self-hosted through `@fontsource-variable/sn-pro`, imported in `src/main.tsx`.
 
-**Key components:**
-- `Hero.tsx` — split-screen layout; left content + right photo; tech pills and Download CV/Contact buttons pinned to the bottom inside the section.
-- `TechIcon.tsx` — inline SVG icon map for tech pills (Databricks, Azure, AWS, Terraform, Kubernetes, Airflow, Unity Catalog, Python). Uses `simple-icons` paths where available; custom SVGs for Azure/AWS.
-- `Experience.tsx` — beige cards (`#eae5dc`), collapsible bullet points toggled by a dark button.
-- `Testimonials.tsx` — collapses long quotes (>300 chars) with Read more/Show less toggle.
-- `Companies.tsx` — CSS marquee scrolling left; logos duplicated for seamless loop.
+**Home page sections (in order):** Hero → Services → Experience (`#work`) → Testimonials (`#colleagues`) → BlogSection (`#writing`, latest 3 posts) → Certifications → Contact (`#contact`). The footer continues Contact's yellow block on the home page and stands alone elsewhere.
 
-**Static assets** live in `public/`: `photo.jpg`, `maarten.png`, `diena.png`, `shanker.png`, `abnamro.png`, `fedex.png`, `nnip.png`, `RamuKamath-CV.pdf`, `CNAME`.
+**Unused components:** `About`, `Skills`, `Companies`, `TechStack`, `TechBadge` and `TechIcon` are left over from the previous design and not rendered on any page, so changing them (or `src/data/skills.ts`) has no visible effect.
 
-**Blog:** Posts are defined as TypeScript objects in `src/data/blog.ts` with markdown body content rendered via `react-markdown`.
+**Static assets** live in `public/`: `ramu.webp` (hero portrait, background removed), `maarten.png`, `diena.png`, `shanker.png`, `cv-photo.png` (used only in the CV PDF), `RamuKamath-CV.pdf` (generated), `favicon.svg`, `CNAME`. No longer shown on the site: `photo.jpg`, `abnamro.png`, `fedex.png`, `nnip.png`.
+
+**Blog:** Each post is a TypeScript file in `src/data/posts/` that exports a `BlogPost` object with a markdown `content` string. `BlogPost.tsx` renders it with `react-markdown`, GitHub-flavoured markdown and syntax-highlighted code blocks. To add a post:
+1. Create `src/data/posts/<name>.ts`, escaping backticks and `${` inside the content template literal.
+   Set `shortTitle` if the title is too long for the home page list.
+2. Import it in `src/data/blog.ts` and add it to `blogPosts`.
+3. Add a matching `blogs/<name>.md`, the copy used for publishing on Medium.
+
+## Keeping content in sync
+
+Some content is stored twice and nothing syncs it automatically:
+
+| Content | Website | Other copy |
+|---|---|---|
+| Work experience | `src/data/experience.ts` | `resume.json` (CV PDF) |
+| Skills | `src/data/skills.ts` (not rendered) | `resume.json` (CV PDF) |
+| Certifications | `src/data/certifications.ts` | `resume.json` (CV PDF) |
+| Blog posts | `src/data/posts/*.ts` | `blogs/*.md` (Medium) |
