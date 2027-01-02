@@ -28,7 +28,7 @@ CI only runs the build: there are no tests, and lint is not checked.
 
 **Stack:** Vite 8 + React 19 + TypeScript + Tailwind CSS v4 (via `@tailwindcss/vite` plugin, no `tailwind.config.js`) + React Router v7.
 
-**Routing:** `HashRouter` is used (not `BrowserRouter`) so client-side routes work on GitHub Pages without server config. Routes: `/` (Home), `/blog` (BlogList), `/blog/:slug` (BlogPost).
+**Routing:** `HashRouter` is used (not `BrowserRouter`) so client-side routes work on GitHub Pages without server config. Routes: `/` (Home), `/blog` (BlogList), `/blog/:slug` (BlogPost), `/talks/loadx` (Talk, without header and footer).
 
 **Base path:** `vite.config.ts` sets `base: '/'` because the site is served from the custom domain root. Reference static assets in `public/` as `/filename` (e.g. `/ramu.webp`), without a `/ramu-portfolio/` prefix.
 
@@ -40,7 +40,7 @@ CI only runs the build: there are no tests, and lint is not checked.
 
 **Typography:** SN Pro, a rounded sans, for everything. Self-hosted through `@fontsource-variable/sn-pro`, imported in `src/main.tsx`.
 
-**Home page sections (in order):** Hero → Services → Experience (`#work`) → Testimonials (`#colleagues`) → BlogSection (`#writing`, latest 3 posts) → Certifications → Contact (`#contact`). The footer continues Contact's yellow block on the home page and stands alone elsewhere.
+**Home page sections (in order):** Hero → Services → Experience (`#work`) → Testimonials (`#colleagues`) → StartTalk (`#talk`) → BlogSection (`#writing`, latest 3 posts) → Certifications → Contact (`#contact`). The footer continues Contact's yellow block on the home page and stands alone elsewhere.
 
 **Unused components:** `About`, `Skills`, `Companies`, `TechStack`, `TechBadge` and `TechIcon` are left over from the previous design and not rendered on any page, so changing them (or `src/data/skills.ts`) has no visible effect.
 
@@ -51,6 +51,8 @@ CI only runs the build: there are no tests, and lint is not checked.
    Set `shortTitle` if the title is too long for the home page list.
 2. Import it in `src/data/blog.ts` and add it to `blogPosts`.
 3. Add a matching `blogs/<name>.md`, the copy used for publishing on Medium.
+
+**Presentation:** `StartTalk` asks for full screen and opens `/talks/loadx`, where `Talk` shows `public/talks/loadx.html` in a frame. The button must not load the slides as a new document, because that ends full screen. Don't edit `loadx.html` by hand: it is generated from the loadx slideshow with `node scripts/import-slideshow.mjs <loadx-click-through.html>`, which also leaves out the speaker's script. `loadx.webp` is a picture of slide 2.
 
 ## Keeping content in sync
 
